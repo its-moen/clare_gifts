@@ -1,0 +1,78 @@
+/* Reusable components. Each block matches a function in js/components/. */
+
+/* Logo + header */
+.header{display:flex;align-items:center;height:var(--header-h);padding:var(--header-pt,0px) var(--pad) 0}
+.logo{display:flex;align-items:center;gap:8px;color:var(--logo-color,var(--pink));text-decoration:none}
+.logo svg{width:68px;height:61px}
+.logo b{font:700 40px/1 'Playfair Display SC',serif}
+.logo span{font:400 36px/1 'Poiret One',cursive}
+.nav{display:flex;gap:64px;margin-left:clamp(24px,18vw,380px)}
+.nav a{font:600 24px/1.2 'Playfair Display SC',serif;color:var(--plum);text-decoration:none;padding-bottom:6px}
+.nav a[aria-current="page"]{border-bottom:2px solid var(--plum)}
+@media(max-width:767px){.nav{gap:24px}.nav a{font-size:18px}.logo b{font-size:28px}.logo span{font-size:24px}}
+
+/* Buttons: .btn + one variant */
+.btn{display:inline-block;text-decoration:none;font-family:Poppins,sans-serif}
+.btn--outline{display:inline-flex;border:4px solid #fff;border-radius:999px;overflow:hidden;color:#fff;font:500 36px/1.2 Poppins,sans-serif}
+.btn--outline span{padding:12px 36px}
+.btn--outline i{display:grid;place-items:center;width:80px;background:var(--cap,var(--coral))}
+.btn--outline svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn--shop{--cap:var(--plum)}
+.btn--pill{background:var(--coral);color:var(--plum);border-radius:10px;padding:6px 22px;font:500 13px/1.4 Poppins,sans-serif}
+.btn--pink{background:var(--pink);color:#fff;border-radius:999px;padding:12px 32px;font:500 24px/1.3 'Playfair Display',serif}
+.btn--dark{background:var(--plum);color:#fff;border-radius:6px;padding:20px 32px;font:600 20px/1.2 Poppins,sans-serif}
+.btn--coral{background:var(--coral);color:var(--plum);padding:22px 42px;font:500 20px/1.2 Poppins,sans-serif;text-transform:uppercase}
+@media(max-width:767px){.btn--outline{font-size:24px}}
+
+/* Hero: shared base, one theme per page */
+.hero{position:relative;margin:0 var(--pad);min-height:var(--hero-h);overflow:hidden;color:#fff;padding:110px 24px 40px 46px}
+.hero--pink{background:var(--pink);padding-left:33%;--xl:var(--hero-xl);--lg:var(--hero-lg)}
+.hero--teal{background:var(--teal);--xl:var(--hero-xl-teal);--lg:var(--hero-lg-teal)}
+.hero__title{font-size:var(--lg);line-height:1.2}
+.hero__line{display:block}
+.hero__line--xl{font-size:var(--xl);line-height:1.1}
+.hero__sub span{display:block}
+.hero--pink .hero__sub{margin-top:56px;font:500 var(--fs-sub)/1.3 'Playfair Display',serif}
+.hero--teal .hero__sub{margin-top:20px;font:italic 400 calc(var(--lg)*.45)/1.4 'Playfair Display',serif}
+.hero--teal .hero__sub span+span{margin-left:22%}
+.hero__img{position:absolute}
+.hero--pink .hero__img{left:0;top:-2%;width:31%;transform:rotate(10deg);transform-origin:50% 100%}
+.hero--teal .hero__img{right:-20px;bottom:-190px;width:min(700px,50%);transform:rotate(-8deg)}
+.hero__title,.hero__sub{position:relative;z-index:1}
+.hero .btn--outline{position:relative;z-index:2}
+.hero--pink .btn--outline{margin-top:60px}
+.hero--teal .btn--outline{margin-top:36px}
+
+/* Product card: .card + size */
+.card{display:flex;flex-direction:column;background:#fff;border-radius:30px;border-left:8px solid var(--teal);padding:11px;box-shadow:0 4px 18px rgba(74,25,66,.12)}
+.card img{width:100%;aspect-ratio:365/420;object-fit:cover;border-radius:22px}
+.card h4{margin-top:14px;padding:0 8px;font:500 22px/1.3 Poppins,sans-serif}
+.card p{padding:0 8px;font:400 13px/1.4 Poppins,sans-serif}
+.card .btn{margin:auto 10px 8px auto}
+.card--sm{width:285px;height:455px}
+.card--lg{width:388px;height:626px;padding:12px}
+.card--lg h4{margin-top:20px;font-size:32px}
+.card--lg .btn{font-size:16px;padding:6px 38px}
+
+/* Glass panel (blurred lilac) */
+.panel{position:relative;background:rgba(245,204,235,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+
+/* Divider with icon */
+.rule{position:relative;margin:0 35px;border-top:2px solid var(--plum)}
+.rule i{position:absolute;left:50%;top:-20px;margin-left:-20px;width:40px;height:40px;border-radius:50%;background:var(--strip);display:grid;place-items:center}
+.rule svg{width:18px;height:18px;fill:none;stroke:var(--plum);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Footer */
+.footer{background:var(--plum);border-top:15px solid var(--strip);color:#fff;padding:56px 118px 40px;font-size:var(--fs-small);line-height:var(--lh-body)}
+.footer__grid{display:grid;grid-template-columns:1.2fr .7fr .9fr 1fr;gap:32px}
+.footer a{text-decoration:none}
+.footer h5{margin-bottom:14px;color:var(--strip);font:500 20px/1.3 Poppins,sans-serif}
+.contact{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.contact svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8}
+.contact__gap{width:18px}
+.join{display:flex;margin-top:30px;max-width:360px;border:1px solid rgba(255,255,255,.7);border-radius:999px;overflow:hidden}
+.join input{flex:1;min-width:0;background:none;border:0;color:#fff;padding:8px 16px;font:inherit}
+.join button{background:var(--strip);border:0;color:var(--plum);padding:0 20px;font:500 14px Poppins,sans-serif}
+.footer__legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;font-size:16px}
+@media(max-width:1023px){.footer{padding:40px var(--pad)}.footer__grid{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){.footer__grid{grid-template-columns:1fr}}

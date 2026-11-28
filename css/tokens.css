@@ -1,0 +1,26 @@
+/* Design tokens: every colour, size and spacing value lives here.
+   Type sizes are px, set per breakpoint: wide 1440+, desktop 1024-1439, tablet 768-1023, mobile 320-767. */
+:root{
+  --plum:#4A1942;--pink:#D6246B;--blush:#FDF6FF;--lilac:#F5CCEB;--gold:#E8B86C;
+  --teal:#619394;--coral:#FDADA4;--cream:#F7E3D1;--strip:#FFBE0C;
+
+  --page-max:1440px;--pad:58px;--hero-h:778px;
+  --lh-heading:1.2;--lh-body:1.6;
+
+  --hero-xl:212px;--hero-lg:100px;            /* pink hero */
+  --hero-xl-teal:136px;--hero-lg-teal:90px;   /* teal hero */
+  --fs-h2:54px;--fs-h2-s:48px;--fs-h3:36px;--fs-h3-l:40px;
+  --fs-sub:44px;--fs-body:24px;--fs-copy:18px;--fs-small:15px;--fs-stat:44px;
+}
+@media(max-width:1439px){:root{
+  --pad:40px;--hero-h:640px;
+  --hero-xl:160px;--hero-lg:76px;--hero-xl-teal:110px;--hero-lg-teal:72px;
+  --fs-h2:44px;--fs-h2-s:40px;--fs-h3:30px;--fs-h3-l:34px;--fs-sub:36px;--fs-body:20px;--fs-stat:38px}}
+@media(max-width:1023px){:root{
+  --pad:32px;--hero-h:540px;
+  --hero-xl:100px;--hero-lg:48px;--hero-xl-teal:80px;--hero-lg-teal:54px;
+  --fs-h2:36px;--fs-h2-s:34px;--fs-h3:26px;--fs-h3-l:28px;--fs-sub:30px;--fs-body:18px;--fs-copy:16px;--fs-stat:32px}}
+@media(max-width:767px){:root{
+  --pad:20px;--hero-h:440px;
+  --hero-xl:56px;--hero-lg:30px;--hero-xl-teal:52px;--hero-lg-teal:32px;
+  --fs-h2:28px;--fs-h2-s:26px;--fs-h3:22px;--fs-h3-l:22px;--fs-sub:22px;--fs-body:16px;--fs-copy:15px;--fs-small:13px;--fs-stat:28px}}

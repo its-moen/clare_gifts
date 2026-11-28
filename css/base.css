@@ -1,0 +1,12 @@
+/* Reset and shared helpers */
+*{box-sizing:border-box}
+body{margin:0;background:var(--blush);color:var(--plum);font:400 var(--fs-body)/var(--lh-body) Poppins,sans-serif}
+h1,h2,h3,h4,h5,p,ul{margin:0}
+ul{padding:0;list-style:none}
+img{display:block}
+a{color:inherit}
+.page{position:relative;max-width:var(--page-max);margin:0 auto;overflow:hidden}
+.sc{font-family:'Playfair Display SC',serif;font-weight:700;line-height:var(--lh-heading)}
+.serif{font-family:'Playfair Display',serif;line-height:1.3}
+.cap{text-transform:capitalize}
+.upper{text-transform:uppercase}
