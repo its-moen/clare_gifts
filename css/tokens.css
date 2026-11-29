@@ -1,26 +1,28 @@
 /* Design tokens: every colour, size and spacing value lives here.
-   Type sizes are px, set per breakpoint: wide 1440+, desktop 1024-1439, tablet 768-1023, mobile 320-767. */
+   Type is px per breakpoint: wide 1440+, desktop 1024-1439, tablet 768-1023, mobile 320-767.
+   Scale: H1 60/48/38/32, H2 42/36/30/26, body 20/18/17/16; line-height headings 1.1-1.3, body 1.5-1.7.
+   Layout switch: the full desktop compositions apply from 1200px up; below that sections stack. */
 :root{
   --plum:#4A1942;--pink:#D6246B;--blush:#FDF6FF;--lilac:#F5CCEB;--gold:#E8B86C;
   --teal:#619394;--coral:#FDADA4;--cream:#F7E3D1;--strip:#FFBE0C;
 
-  --page-max:1440px;--pad:58px;--hero-h:778px;
+  --page-max:1440px;--pad:58px;--header-h:76px;--header-h-s:56px;
+  --glass:rgba(245,204,235,.42);--glass-s:rgba(245,204,235,.58);
   --lh-heading:1.2;--lh-body:1.6;
 
-  --hero-xl:212px;--hero-lg:100px;            /* pink hero */
-  --hero-xl-teal:136px;--hero-lg-teal:90px;   /* teal hero */
-  --fs-h2:54px;--fs-h2-s:48px;--fs-h3:36px;--fs-h3-l:40px;
-  --fs-sub:44px;--fs-body:24px;--fs-copy:18px;--fs-small:15px;--fs-stat:44px;
+  --fs-h1:60px;--fs-h2:42px;--fs-h3:28px;--fs-h4:20px;--fs-body:20px;--fs-small:15px;--fs-stat:44px;--fs-sub:44px;
+  --hero-xl:212px;--hero-lg:100px;            /* pink hero display words */
+  --hero-xl-teal:136px;--hero-lg-teal:90px;   /* teal hero display words */
 }
 @media(max-width:1439px){:root{
-  --pad:40px;--hero-h:640px;
-  --hero-xl:160px;--hero-lg:76px;--hero-xl-teal:110px;--hero-lg-teal:72px;
-  --fs-h2:44px;--fs-h2-s:40px;--fs-h3:30px;--fs-h3-l:34px;--fs-sub:36px;--fs-body:20px;--fs-stat:38px}}
+  --pad:40px;
+  --fs-h1:48px;--fs-h2:36px;--fs-h3:26px;--fs-h4:19px;--fs-body:18px;--fs-stat:38px;--fs-sub:34px;
+  --hero-xl:150px;--hero-lg:70px;--hero-xl-teal:104px;--hero-lg-teal:68px}}
 @media(max-width:1023px){:root{
-  --pad:32px;--hero-h:540px;
-  --hero-xl:100px;--hero-lg:48px;--hero-xl-teal:80px;--hero-lg-teal:54px;
-  --fs-h2:36px;--fs-h2-s:34px;--fs-h3:26px;--fs-h3-l:28px;--fs-sub:30px;--fs-body:18px;--fs-copy:16px;--fs-stat:32px}}
+  --pad:32px;--header-h:68px;--header-h-s:54px;
+  --fs-h1:38px;--fs-h2:30px;--fs-h3:24px;--fs-h4:18px;--fs-body:17px;--fs-stat:32px;--fs-sub:28px;
+  --hero-xl:110px;--hero-lg:54px;--hero-xl-teal:80px;--hero-lg-teal:52px}}
 @media(max-width:767px){:root{
-  --pad:20px;--hero-h:440px;
-  --hero-xl:56px;--hero-lg:30px;--hero-xl-teal:52px;--hero-lg-teal:32px;
-  --fs-h2:28px;--fs-h2-s:26px;--fs-h3:22px;--fs-h3-l:22px;--fs-sub:22px;--fs-body:16px;--fs-copy:15px;--fs-small:13px;--fs-stat:28px}}
+  --pad:16px;--header-h:60px;--header-h-s:50px;
+  --fs-h1:32px;--fs-h2:26px;--fs-h3:22px;--fs-h4:17px;--fs-body:16px;--fs-small:14px;--fs-stat:28px;--fs-sub:20px;
+  --hero-xl:64px;--hero-lg:34px;--hero-xl-teal:56px;--hero-lg-teal:34px}}

@@ -1,11 +1,7 @@
-/* Loader screen: sized in container units so it scales as one 1440x1024 frame */
-html,body{height:100%;margin:0;background:var(--plum)}
-body{display:grid;place-items:center;overflow:hidden}
-.loader{--u:calc(1cqw/14.4);container-type:inline-size;position:relative;display:block;width:min(100vw,calc(100vh*1440/1024));aspect-ratio:1440/1024;color:#fff;text-decoration:none}
-.loader>*{position:absolute;margin:0}
-.loader__mark{left:calc(662*var(--u));top:calc(358*var(--u));width:calc(114*var(--u))}
-.loader__mark svg{display:block;width:100%;height:auto}
-.loader__rule{top:calc(509*var(--u));width:calc(397*var(--u));height:calc(6*var(--u));background:var(--pink)}
-.loader__rule--l{left:0}.loader__rule--r{right:0}
-.loader__brand{left:0;right:0;top:calc(472*var(--u));padding-left:.32em;text-align:center;font:700 calc(82*var(--u))/1.2 'Playfair Display SC',serif;letter-spacing:.32em}
-.loader__tag{left:0;right:0;top:calc(560*var(--u));text-align:center;font:400 calc(112*var(--u))/1.2 'Poiret One',cursive}
+/* Loader overlay: logo pieces swap one at a time; the ribbon bar rises twice as far as the pieces. Opens on completion. */
+.loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#5d2253 0%,var(--plum) 62%);transition:opacity .7s ease,transform .9s cubic-bezier(.7,0,.3,1)}
+.loader.is-done{opacity:0;transform:translateY(-6%);pointer-events:none}
+.loader svg{width:clamp(150px,26vw,240px);height:auto;overflow:visible;color:#fff}
+.loader__p{transform-box:fill-box;transform-origin:center}
+.loader__ribbon{color:var(--pink);transform-box:fill-box;transform-origin:center}
+.loader__label{position:absolute;bottom:14vh;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font:400 clamp(16px,2vw,22px)/1 'Poiret One',cursive;letter-spacing:.3em}

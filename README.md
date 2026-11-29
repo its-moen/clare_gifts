@@ -1,38 +1,42 @@
-# Clare Gifts: static site
+# Clare Gifts: static site (checkpoint 3)
 
-Open `loader.html` (it links to `index.html`) in any browser. No build step and no server needed.
+Open `index.html` in any browser. No build step and no server needed.
+The loader (logo spinner) shows once per browser session; add `?loader` to any URL to see it again.
 
 ## Pages
-| File | What it is | Links to |
-|---|---|---|
-| `loader.html` | Loader screen (static) | Home |
-| `index.html` | Home (pink) | About (via Contact), Shop (`#shop` for now) |
-| `about.html` | About (teal), sits under Contact | Home |
+| File | What it is |
+|---|---|
+| `index.html` | Home: full-screen hero (video + rose backup + gift search), Premium Luxury, purple showcase, gift rows, trust, process (scroll-driven), story + stats, engineered, footer |
+| `shop.html` | Shop: search, category chips, type / occasion / colour / sort filters, Mosaic or Grid layout, URL-shareable state |
+| `contact.html` | Contact: reach-us cards, validated order form (hands off to WhatsApp; pre-filled from `?gift=`), hours, delivery areas, FAQ |
 
 ## Folder map
 ```
-css/
-  tokens.css        colours, spacing, px type sizes per breakpoint (1440+, 1024-1439, 768-1023, 320-767)
-  base.css          reset and helpers (.sc .serif .cap)
-  components.css    header, buttons, hero, card, panel, rule, footer
-  home.css / about.css / loader.css    page layouts only
+css/    tokens (colours, px type scale per breakpoint), base (reset, skeleton shimmer, reveal), chrome (glass nav, footer, socials, floating buttons),
+        components (buttons, hero, search, card, chips, promise), forms, loader, home, story, shop, contact
 js/
-  data/             ALL content: site.js (nav, footer, image paths), home.js, about.js, icons.js, brand.js
-  components/       icon, button, header, footer, card, hero, sections (Step, Stat, PromiseCol, EngCol...)
-  pages/            home.js, about.js, loader.js: compose components with data
-  lib/dom.js        mount / each / img helpers
-assets/images/      optimised .webp photos
+  data/        ALL content: site.js, home.js, shop.js (products + filters), search.js (search vocabulary), contact.js, icons.js, brand.js
+  components/  header, hero, search, card, chip (+Select), loader, fab, footer, social, forms, sections, process, showcase, button, icon
+  lib/         dom.js, motion.js (nav dim/return, progress bar, parallax, reveal, image skeletons)
+  pages/       home.js, shop.js, contact.js
+assets/images/ photos (.webp)     assets/video/hero.mp4  placeholder loop
 ```
 
-## Everyday edits
-- **Change text or a link:** edit the matching file in `js/data/`.
-- **Add a product card:** add an object to `CG.home.remember.cards` or `CG.home.moment.cards`, and add its image path under `images` in `js/data/site.js`.
-- **Add a nav item or footer link:** `CG.site.nav` or `CG.site.footer`.
-- **Add an icon:** `js/data/icons.js`, then `CG.Icon("name")`.
-- **New page:** copy `about.html`, change the stylesheet and scripts, add a `js/data/<page>.js` and `js/pages/<page>.js`.
-- **Resize type:** change the px values in `css/tokens.css`.
+## Replace before launch
+- `assets/video/hero.mp4`: placeholder loop made from the rose photos. Drop in your own footage at the same path (or change `video` in `js/data/home.js`). The rose image shows until the video is playing.
+- `js/data/site.js`: `whatsappNumber` (WhatsApp links stay inactive until set), phone, email, social handles.
+- `js/data/shop.js`: prices (UGX numbers), product names and descriptions.
+- `js/data/contact.js`: hours, delivery areas, payment text, FAQ answers.
 
-## Notes
-- Scripts are plain `<script>` files (not ES modules) so the pages work when opened straight from disk.
-- Fonts load from Google Fonts: Playfair Display, Playfair Display SC, Poiret One, Poppins.
-- Shop and the support links are placeholders (`#shop`, `#`) until those pages exist.
+## Everyday edits
+- **Add a product:** one object in `CG.shop.products` (`layout`: std | wide | tall controls its size in Mosaic view); image path in `site.js`.
+- **Teach the search a word:** add it to `CG.search.vocab` in `js/data/search.js`.
+- **Home card rows:** `picks` in `js/data/home.js` are product titles from `shop.js`.
+- **Type sizes:** `css/tokens.css`.
+
+## Behaviour notes
+- Nav: fixed pink glass with three tabs; shrinks on scroll; dims while scrolling down; returns on hover, tap/press, keyboard focus or scroll up.
+- Loader: four logo pieces swap one at a time; the ribbon bar lifts 2x as far as the pieces; waits for fonts and the images in view; opens the box on completion.
+- Search: reads gift type, occasion, recipient and colour, explains what it understood, suggests products and refinements, and offers a custom-gift route. No network needed.
+- Layout switches at 1200px (full compositions above, stacked below). Motion respects `prefers-reduced-motion`.
+- Plain `<script>` files (no ES modules) so pages work from disk.
