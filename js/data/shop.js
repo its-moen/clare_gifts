@@ -3,8 +3,8 @@
 CG.shop = {
   hero: {
     lines:[{ text:"Shop", size:"lg" }, { text:"Gifts", size:"xl" }],
-    sub:["Hand-made in Kampala. Delivered across Uganda."],
-    image:{ key:"rosesStack", alt:"Bouquet of red and white roses" }
+    sub:["Boxes, bouquets, balloons and more,","hand-made in Kampala."],
+    image:{ key:"lavenderBox", alt:"White gift box with a lavender ribbon" }
   },
   categories:["Bouquets & Blooms","Money Bouquets","Hampers & Boxes","Personalised Gifts"],
   types:["Bouquet","Cash gift","Gift box","Balloon"],

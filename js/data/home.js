@@ -4,9 +4,9 @@ CG.home = {
     lines:[{ text:"Unbreakable", size:"lg" }, { text:"Bonds", size:"xl" }],
     sub:["Built to outlast any distance."],
     rose:{ key:"rosesStack", alt:"Bouquet of red and white roses" },          // backup background until the video plays
-    video:"assets/video/hero.mp4",                                           // replace with your own footage (same path)
-    searchPlaceholder:"Search gifts: balloons, roses, hampers..."
+    video:"assets/video/hero.mp4",                                           // slideshow loop of the gift photos; replace with your own footage (same path)
   },
+  finder: { title:"Not sure what to give?", text:"Tell us the moment, the person or the colour and we will find the gift.", placeholder:"Search gifts: balloons, roses, hampers..." },
   respect: { tag:"Deep <b>RESPECT</b>", note:"Experience the power of premium presentation.", img:"ribbonBox", alt:"Gift box with gold ribbon" },
   lux: { title:"Premium Luxury", sub:"Uncompromising quality for the people who matter.", img:"lavenderBox", alt:"White gift box with lavender ribbon", sparks:14 },
   remember: {

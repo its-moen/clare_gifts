@@ -5,11 +5,7 @@
   const sparks = n => Array.from({ length: n }, (_, i) => `<span style="left:${(i * 37) % 88 + 6}%;top:${(i * 53) % 78 + 8}%;animation-delay:${((i * 0.63) % 4).toFixed(2)}s"></span>`).join("");
 
   mount("header", CG.Header({ links: site.nav, active: "home", home: site.pages.home }));
-  mount("hero", CG.Hero({
-    ...d.hero,
-    search: CG.Search.html({ id: "hero-search", placeholder: d.hero.searchPlaceholder, mode: "navigate" }),
-    chips: `<div class="hero__chips">${each(CG.search.popular, s => `<a href="${site.pages.shop}?q=${encodeURIComponent(s.q)}">${s.label}</a>`)}</div>`
-  }));
+  mount("hero", CG.Hero(d.hero));
 
   mount("respect", `
     <div><div class="tag sc">${d.respect.tag}</div>
@@ -33,6 +29,9 @@
         <div class="box"><h3 class="sc">${d.moment.title}</h3><div class="pair">${each(moment, (p, i) => CG.Card({ ...p, layout: i ? "std" : "tall", size: "lg", i }))}</div></div></div>
     </div>`);
 
+  mount("finder", `<h2 class="serif" data-reveal>${d.finder.title}</h2><p data-reveal>${d.finder.text}</p>${CG.Search.html({ id: "finder-search", placeholder: d.finder.placeholder, mode: "navigate" })}
+    <div class="chips" data-reveal>${each(CG.search.popular, s => `<a href="${site.pages.shop}?q=${encodeURIComponent(s.q)}">${s.label}</a>`)}</div>`);
+
   const t = d.trust;
   mount("trust", `<img class="trust__media" src="${img(t.bg)}" alt="${t.alt}"><h2 class="sc trust__title">${t.title}</h2><p class="serif cap trust__left">${t.left}</p><h3 class="sc trust__word">${t.word}</h3><p class="serif cap trust__right">${t.right}</p><p class="serif cap trust__end">${t.end}</p>`);
   mount("promise", each(site.promise, CG.PromiseCol));
@@ -48,7 +47,7 @@
   CG.mountFab();
   CG.Process.init();
   CG.Showcase.init();
-  CG.Search.init("hero-search");
+  CG.Search.init("finder-search");
   CG.Hero.initVideo();
   CG.initChrome();
   if (loaderOn) CG.Loader.run();
